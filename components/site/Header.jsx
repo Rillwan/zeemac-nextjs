@@ -116,7 +116,7 @@ export default function Header({ categories = [], industries = [] }) {
         ref={headerRef}
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "scrolled" : ""}`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between h-16 xl:h-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between h-20 xl:h-24">
           <Link
             href={resolveHref("#home")}
             className="flex items-center gap-2 min-w-0"
@@ -125,16 +125,16 @@ export default function Header({ categories = [], industries = [] }) {
             <Image
               src="/images/logo.png"
               alt="Zeemac Filters"
-              width={135}
-              height={60}
+              width={200}
+              height={150}
               priority
-              className="w-[65px] h-auto"
+              className="w-[85px] h-auto"
             />
             <span className="leading-tight min-w-0">
               <span className="block text-lg sm:text-xl font-extrabold text-brand-navy truncate">
                 Zeemac<span className="text-brand"> Filters</span>
               </span>
-              <span className="hidden sm:block text-[8px] tracking-[0.18em] text-slate-800 font-medium -mt-0.5 whitespace-nowrap">
+              <span className="hidden sm:block text-[9px] tracking-[0.18em] text-slate-800 font-bold -mt-0.5 whitespace-nowrap">
                 COMPLETE FILTRATION SOLUTIONS
               </span>
             </span>

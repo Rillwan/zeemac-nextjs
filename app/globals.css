@@ -110,7 +110,7 @@ body {
   position: relative;
   font-weight: 600;
   font-size: 0.9rem;
-  color: #3E4C63;
+  color: black;
   padding: 6px 2px;
   transition: color .25s ease;
 }
