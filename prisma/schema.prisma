@@ -237,3 +237,38 @@ model ShowcaseBrand {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
+
+
+// --- Industries: one dedicated, admin-editable page per industry (/industries/[slug]) ---
+// List-type fields are stored as plain text, one item per line.
+// "Title | Description" lines are split at the first "|" by lib/industry.js.
+model Industry {
+  id                   Int      @id @default(autoincrement())
+  name                 String
+  slug                 String   @unique
+  icon                 String   @default("Factory")
+  tagline              String?
+  shortDescription     String?
+  cardImage            String?
+  heroImage            String?
+  heroImageAlt         String?
+  overview             String?
+  overviewImage        String?
+  challenges           String?
+  solutions            String?
+  applications         String?
+  whyZeemac            String?
+  faqs                 String?
+  relatedCategorySlugs String?
+  ctaHeading           String?
+  ctaText              String?
+  seoTitle             String?
+  metaDescription      String?
+  focusKeyword         String?
+  isActive             Boolean  @default(true)
+  order                Int      @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([isActive, order])
+}

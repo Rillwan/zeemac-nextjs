@@ -30,7 +30,9 @@ export default function Header({ categories = [], industries = [] }) {
     path.startsWith("/categories") ||
     path.startsWith("/brands");
   const isOilBattery = path.startsWith("/oil-battery");
-  const isIndustries = path === "/" && activeId === "industries";
+  const isIndustries =
+    path.startsWith("/industries") ||
+    (path === "/" && activeId === "industries");
   const isAbout = path.startsWith("/about");
   const isContact = path.startsWith("/contact");
 
@@ -190,7 +192,7 @@ export default function Header({ categories = [], industries = [] }) {
             {industries.length > 0 ? (
               <div className="nav-group relative group">
                 <Link
-                  href={resolveHref("#industries")}
+                  href="/industries"
                   className={`nav-link inline-flex items-center gap-1 ${isIndustries ? "is-active" : ""}`}
                 >
                   Industries {chevron}
@@ -200,10 +202,10 @@ export default function Header({ categories = [], industries = [] }) {
                     {industries.map((item) => (
                       <Link
                         key={item.id}
-                        href={resolveHref("#industries")}
+                        href={`/industries/${item.slug}`}
                         className="nav-dropdown-link"
                       >
-                        {item.title}
+                        {item.name}
                       </Link>
                     ))}
                   </div>
@@ -211,7 +213,7 @@ export default function Header({ categories = [], industries = [] }) {
               </div>
             ) : (
               <Link
-                href={resolveHref("#industries")}
+                href="/industries"
                 className={`nav-link ${isIndustries ? "is-active" : ""}`}
               >
                 Industries
@@ -336,7 +338,7 @@ export default function Header({ categories = [], industries = [] }) {
             Oil &amp; Battery
           </Link>
           <Link
-            href={resolveHref("#industries")}
+            href="/industries"
             className="mobile-link"
             onClick={() => setMenuOpen(false)}
           >

@@ -1,0 +1,299 @@
+/* Industries pages — loaded from app/(site)/layout.jsx */
+
+/* ---------- Card (home section, listing page, "other industries") ---------- */
+.ind-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #EEF2F7;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.ind-card:hover {
+  transform: translateY(-6px);
+  border-color: #D5E4FB;
+  box-shadow: 0 24px 50px -20px rgba(14, 42, 82, 0.28);
+}
+.ind-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0E2A52 0%, #1E63D6 100%);
+}
+.ind-card-img {
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.ind-card:hover .ind-card-img {
+  transform: scale(1.06);
+}
+.ind-card-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.35);
+}
+.ind-card-fallback svg {
+  width: 72px;
+  height: 72px;
+}
+.ind-card-icon {
+  position: absolute;
+  left: 18px;
+  bottom: -22px;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -10px rgba(14, 42, 82, 0.45);
+}
+.ind-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 36px 22px 22px;
+}
+.ind-card-body h3 {
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--navy);
+}
+.ind-card-body p {
+  margin-top: 8px;
+  color: #6B7A90;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ind-card-link {
+  margin-top: auto;
+  padding-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--brand);
+}
+.ind-card-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .25s ease;
+}
+.ind-card:hover .ind-card-link svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Detail page hero ---------- */
+.ind-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0E2A52 0%, #123D8A 55%, #1E63D6 100%);
+  color: #fff;
+}
+.ind-hero-img {
+  object-fit: cover;
+}
+.ind-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(14, 42, 82, 0.92) 0%, rgba(14, 42, 82, 0.72) 55%, rgba(14, 42, 82, 0.35) 100%);
+}
+.ind-hero-watermark {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.08);
+}
+.ind-hero-watermark svg {
+  width: 320px;
+  height: 320px;
+}
+.ind-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 8rem;
+  padding-bottom: 4.5rem;
+}
+@media (min-width: 1024px) {
+  .ind-hero-inner {
+    padding-top: 10rem;
+    padding-bottom: 6rem;
+  }
+}
+.ind-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #C9DAF6;
+  margin-bottom: 22px;
+}
+.ind-crumbs a:hover {
+  color: #fff;
+}
+.ind-crumbs [aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+}
+.ind-hero h1 {
+  font-weight: 800;
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin-top: 12px;
+  max-width: 760px;
+}
+.ind-hero p.ind-hero-text {
+  margin-top: 18px;
+  max-width: 640px;
+  color: #D5E3FA;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.ind-hero .section-eyebrow {
+  color: #8DB6FA;
+}
+
+/* ---------- Detail page blocks ---------- */
+.ind-overview-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #EAF3FE 0%, #CFE1FB 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  box-shadow: 0 30px 60px -30px rgba(14, 42, 82, 0.35);
+}
+.ind-overview-media img {
+  object-fit: cover;
+}
+.ind-overview-media svg {
+  width: 96px;
+  height: 96px;
+  opacity: 0.55;
+}
+.ind-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--light);
+  color: var(--brand);
+  font-weight: 800;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.ind-solution {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid #EEF2F7;
+  border-radius: 18px;
+  padding: 22px;
+  height: 100%;
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+.ind-solution:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px -22px rgba(14, 42, 82, 0.25);
+}
+.ind-solution h3 {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.ind-solution p {
+  color: #6B7A90;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.ind-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 1px solid #DCE7F8;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all .2s ease;
+}
+.ind-category-pill:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+/* ---------- FAQ ---------- */
+.ind-faq {
+  background: #fff;
+  border: 1px solid #E7EEF9;
+  border-radius: 16px;
+  padding: 0 22px;
+  transition: box-shadow .25s ease;
+}
+.ind-faq[open] {
+  box-shadow: 0 16px 36px -22px rgba(14, 42, 82, 0.3);
+  border-color: #CFE1FB;
+}
+.ind-faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+.ind-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ind-faq summary svg {
+  width: 20px;
+  height: 20px;
+  color: var(--brand);
+  flex-shrink: 0;
+  transition: transform .25s ease;
+}
+.ind-faq[open] summary svg {
+  transform: rotate(180deg);
+}
+.ind-faq p {
+  padding-bottom: 18px;
+  color: #5B6B82;
+  line-height: 1.65;
+}
+
+/* ---------- Admin helper ---------- */
+.ind-hint {
+  font-size: 0.72rem;
+  color: #94A3B8;
+  margin-top: 4px;
+  line-height: 1.45;
+}

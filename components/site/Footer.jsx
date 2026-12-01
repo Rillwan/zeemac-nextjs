@@ -12,7 +12,7 @@ const FOOTER_LINKS = [
   { href: "/oil-battery", label: "Oil & Battery" },
   { href: "/categories", label: "Categories" },
   { href: "/brands", label: "Brands" },
-  { href: "#industries", label: "Industries" },
+  { href: "/industries", label: "Industries" },
   { href: "/contact", label: "Contact Us" },
 ];
 

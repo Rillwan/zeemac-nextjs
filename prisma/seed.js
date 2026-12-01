@@ -1,5 +1,6 @@
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
+const INDUSTRIES = require('./industries-data');
 
 function slugify(text) {
   return text.toString().trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -81,6 +82,14 @@ async function main() {
     }
   }
 
+  // Industry pages: only seeded when the table is empty, so admin edits are never overwritten
+  const industryCount = await prisma.industry.count();
+  if (industryCount === 0) {
+    for (let i = 0; i < INDUSTRIES.length; i++) {
+      await prisma.industry.create({ data: { ...INDUSTRIES[i], order: i } });
+    }
+  }
+
   const slideCount = await prisma.heroSlide.count();
   if (slideCount === 0) {
     const hero = await prisma.siteContent.findUnique({ where: { section: 'hero' } });
@@ -102,7 +111,7 @@ async function main() {
     });
   }
 
-  console.log(`Seeded ${CATEGORIES.length} categories, ${BRANDS.length} brands and homepage items.`);
+  console.log(`Seeded ${CATEGORIES.length} categories, ${BRANDS.length} brands, homepage items and ${INDUSTRIES.length} industry pages.`);
 }
 
 main()

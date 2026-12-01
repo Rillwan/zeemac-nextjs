@@ -5,7 +5,6 @@ import HomepageItemTable from "@/components/admin/HomepageItemTable";
 
 const SECTIONS = [
   { key: "categories", label: "Category Cards" },
-  { key: "industries", label: "Industries" },
   { key: "whychoose", label: "Why Choose Us" },
   { key: "aboutpoints", label: "About Points" },
 ];
