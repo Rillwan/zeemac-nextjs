@@ -25,9 +25,9 @@ export default function IndustryCard({ industry }) {
             <Icon />
           </div>
         )}
-        <span className="ind-card-icon">
+        {/* <span className="ind-card-icon">
           <Icon className="w-5 h-5" />
-        </span>
+        </span> */}
       </div>
       <div className="ind-card-body">
         <h3>{industry.name}</h3>
